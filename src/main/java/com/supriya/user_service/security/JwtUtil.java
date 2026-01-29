@@ -15,10 +15,10 @@ import io.jsonwebtoken.security.Keys;
 @Component
 public class JwtUtil {
 
-	@Value("${jwt.secret}")
+	@Value("${jwt.secret:default-test-secret}")
 	private String secret;
 
-	@Value("${jwt.expiration}")
+	@Value("${jwt.expiration:3600000}")
 	private long expiration;
 
 	private SecretKey getSigningKey() {
